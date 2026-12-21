@@ -10,7 +10,7 @@ La primera opción es el parche **LayeredFS**; también hay un **XDELTA** altern
 
 ## Estado
 
-Versión **1.0**: guion completo, interfaz de texto, gráficos de interfaz y escenas de vídeo.
+Versión **1.1** con guion completo, interfaz de texto, gráficos de interfaz y escenas de vídeo.
 
 | Parte | Alcance |
 |---|---|
@@ -38,13 +38,16 @@ La traducción y la revisión se han hecho con asistencia de modelos de IA; no s
 
 En **[Releases](../../releases)**:
 
-1. **LayeredFS — primera opción:** `sjr-es-v1.0.zip`, para Luma3DS o Azahar.
-2. **XDELTA — alternativa:** `sjr-rom-es-v1.0.xdelta`, para crear una ROM `.3ds` ya traducida.
+1. **LayeredFS — primera opción:** `sjr-es-v1.1.zip`, para Luma3DS o Azahar.
+2. **XDELTA — alternativa:** `sjr-rom-es-v1.1.xdelta`, para crear una ROM `.3ds` ya traducida.
+3. **LayeredFS de diagnóstico** (`sjr-es-v1.1-sin-videos.zip`). Deja los vídeos originales del juego con sus textos en inglés. Mantiene el resto de la traducción.
 
-Ambos contienen la misma traducción. Elige uno de los dos métodos.
+Elige una sola descarga. Los dos primeros archivos incluyen los vídeos traducidos.
 
-- SHA-256 del ZIP: `5f8fdd7d56535b42c3e8f8a2a047e5522ef93ed9751eb1400613bbf0035092a7`
-- SHA-256 del XDELTA: `15f1106ada0189b27e5df09baad0eb68e1f9f4e52487d4c6348a4a8de7967e05`
+- SHA-256 del ZIP de diagnóstico `47bf7b46218e93aefbc864eb40074877311cdce01eecedf03b56f0f095a89499`
+
+- SHA-256 del ZIP: `9f0776362df64b163f0a805f4d3ff647bcb0b42f2f5eae4b1d8fbd2f3bb84e50`
+- SHA-256 del XDELTA: `54f7befe7c467560d15a8c06331fb7c620de8eac6a1ffd6c29dd27cfb08ef0ca`
 
 ## Versión necesaria
 
@@ -69,6 +72,10 @@ El **XDELTA exige esta ROM exacta**. Para LayeredFS basta con la edición europe
 3. En la configuración de Luma3DS (mantén SELECT al encender), activa **Enable game patching** y guarda.
 4. Inicia tu copia europea del juego.
 
+**Si aparece un error ARM11 al arrancar**, prueba el juego sin modificaciones y después con el ZIP de diagnóstico. Antes de cambiar de variante, guarda fuera de la carpeta del título una copia de la carpeta romfs anterior y retírala de la ruta activa. Si mezclas las dos versiones, los vídeos traducidos seguirán instalados.
+
+El fallo de consola sigue pendiente. Para identificarlo ayudan el modelo de consola, la versión de Luma3DS, la edición y actualización del juego, el momento exacto del error y la pantalla de excepción o el volcado de Luma.
+
 ### Opción 1: LayeredFS en Azahar
 
 1. Haz clic derecho sobre el juego y abre su **carpeta de modificaciones** (*Open Mods Location*).
@@ -90,13 +97,20 @@ Para desinstalarla, borra esa carpeta `romfs` de la carpeta de mods (o de `luma/
 2. Aplica el parche con [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) o con:
 
    ```bash
-   xdelta3 -d -s "Shin Megami Tensei - Strange Journey Redux (Europe).3ds" sjr-rom-es-v1.0.xdelta "Shin Megami Tensei - Strange Journey Redux (ES).3ds"
+   xdelta3 -d -s "Shin Megami Tensei - Strange Journey Redux (Europe).3ds" sjr-rom-es-v1.1.xdelta "Shin Megami Tensei - Strange Journey Redux (ES).3ds"
    ```
 
-3. La ROM resultante ocupa **2.147.483.648 bytes**, MD5 `786f589bf2aa7e61f074ccadd7b05820` y SHA-256 `7fa6062db7fab1d1f7851812c4fdae83d48f864c0456a182452c8a82671c99e1`.
+3. La ROM resultante ocupa **2.147.483.648 bytes**, MD5 `3c455e8c03a246bb0341376a2b765693` y SHA-256 `a1f467b9ad03bb7ba084f08f3df81c549a274fea29a9647aee0b961bd644f5c7`.
 4. Ábrela sin LayeredFS: la traducción ya está integrada.
 
 ## Cambios
+
+### v1.1 — 21 de diciembre de 2026
+
+- En la selección de habilidades de fusión, la confirmación de Y pasa a «Listo» para dejar espacio junto al botón.
+- Se han redibujado los rótulos «ACEPTAR» y «REINICIAR» de la barra de botones.
+- Las texturas comprimidas de la interfaz vuelven a tener tamaños múltiplos de 16 bytes, como en la edición europea original. Es una medida preventiva. El fallo ARM11 comunicado en consola sigue sin confirmarse.
+- Se ofrece un ZIP de diagnóstico con los vídeos originales. En Azahar se han comprobado el arranque de ambas variantes y de la ROM reconstruida, la carga de una partida con las tres variantes y los gráficos de botones en una prueba dirigida. Siguen pendientes la fusión en partida y la prueba en consola.
 
 ### v1.0 — 2026-10-07
 
